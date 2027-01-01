@@ -56,7 +56,7 @@ jobs:
   publish:
     if: github.event_name == 'push'
     needs: test-bot
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     permissions:
       actions: read
       contents: write
