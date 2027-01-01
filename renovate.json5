@@ -1,0 +1,17 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["config:recommended", "helpers:pinGitHubActionDigests", "schedule:weekly"],
+  timezone: "Asia/Tokyo",
+  // Wait a week before taking a new release, so a bad release is likely yanked first.
+  minimumReleaseAge: "7 days",
+  // Formula versions are updated by .github/workflows/update-formula.yml on each release.
+  homebrew: {
+    enabled: false,
+  },
+  packageRules: [
+    {
+      matchUpdateTypes: ["minor", "patch"],
+      automerge: true,
+    },
+  ],
+}
