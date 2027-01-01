@@ -8,7 +8,26 @@
   homebrew: {
     enabled: false,
   },
+  // Homebrew/actions uses four-part date tags (e.g. 2026.11.14.1), which the
+  // github-actions manager truncates to three parts, so read them with a regex.
+  customManagers: [
+    {
+      customType: "regex",
+      managerFilePatterns: ["/^\\.github/workflows/.+\\.ya?ml$/"],
+      matchStrings: [
+        "uses:\\s*(?<depName>Homebrew/actions)/[\\w-]+@(?<currentDigest>[a-f0-9]{40})\\s*#\\s*(?<currentValue>\\d+\\.\\d+\\.\\d+\\.\\d+)",
+      ],
+      datasourceTemplate: "github-tags",
+      versioningTemplate: "regex:^(?<major>\\d{4})\\.(?<minor>\\d{2})\\.(?<patch>\\d{2})\\.(?<build>\\d+)$",
+    },
+  ],
   packageRules: [
+    {
+      description: "Handled by the custom manager above.",
+      matchManagers: ["github-actions"],
+      matchPackageNames: ["Homebrew/actions"],
+      enabled: false,
+    },
     {
       matchUpdateTypes: ["minor", "patch"],
       automerge: true,
